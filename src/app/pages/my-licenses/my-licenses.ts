@@ -13,10 +13,12 @@ import {
   periodDays,
 } from '../my-vacations/vacation-dates';
 import { LicencesService } from '../../services/licences.service';
+import { environment } from '../../../environments/environment';
+import { DemoPrivacyNotice } from '../../shared/demo-privacy-notice/demo-privacy-notice';
 
 @Component({
   selector: 'app-my-licenses',
-  imports: [ReactiveFormsModule, LoadingCircleComponent, ToastComponent],
+  imports: [ReactiveFormsModule, LoadingCircleComponent, ToastComponent, DemoPrivacyNotice],
   templateUrl: './my-licenses.html',
   styleUrls: [
     '../my-vacations/my-vacations.css',
@@ -42,6 +44,7 @@ export class MyLicenses implements OnInit {
     initialValue: this.form.getRawValue(),
   });
 
+  readonly demoEnabled = environment.demoAccounts.length > 0;
   readonly maxCertificates = 10;
   readonly files = signal<File[]>([]);
   readonly licenseId = signal<number | null>(null);

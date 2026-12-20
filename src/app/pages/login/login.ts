@@ -9,10 +9,18 @@ import { LoadingCircleComponent } from '../../components/loading-circle/loading-
 import { environment } from '../../../environments/environment';
 import type { DemoAccount } from '../../../environments/environment.model';
 import { LoginDemo } from './login-demo';
+import { DemoPrivacyNotice } from '../../shared/demo-privacy-notice/demo-privacy-notice';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, LoadingCircleComponent, ToastComponent, LoginDemo],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    LoadingCircleComponent,
+    ToastComponent,
+    LoginDemo,
+    DemoPrivacyNotice,
+  ],
   templateUrl: './login.html',
   styleUrls: ['./login.css', './login-layout.css'],
 })
