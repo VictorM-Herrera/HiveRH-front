@@ -1,0 +1,3 @@
+{
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then npm run build -- --configuration production,demo-production; else npm run build; fi"
+}

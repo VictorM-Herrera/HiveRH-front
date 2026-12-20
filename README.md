@@ -14,12 +14,12 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ## Demo
 
-Ejecutá `npm start -- --configuration demo` para probar la ayuda de ingreso o
-`npm run build -- --configuration production,demo` para generar una compilación de demo.
-La configuración de [demo](src/environments/environment.demo.ts) apunta a
-`http://localhost:8080`. Para desplegarla, configurá ahí la URL del backend con
-los datos ficticios y el reinicio diario. Las compilaciones habituales de
-desarrollo y producción no incluyen las credenciales de demo.
+Ejecutá `npm start -- --configuration demo` para probar la ayuda de ingreso con
+el backend local en `http://localhost:8080`. En Vercel, [la configuración del despliegue](vercel.json)
+activa la demo en el entorno `production` con
+`npm run build -- --configuration production,demo-production`. Esa compilación usa el
+backend de HiveRH con datos ficticios y reinicio diario. Las vistas previas de
+Vercel y las compilaciones habituales con `npm run build` excluyen las credenciales.
 
 ## Code scaffolding
 
