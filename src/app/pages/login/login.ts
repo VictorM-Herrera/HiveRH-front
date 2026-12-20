@@ -1,22 +1,27 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { afterNextRender, Component, inject, Injector, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { defer, finalize } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import { ToastComponent } from '../../components/toast/toast';
 import { LoadingCircleComponent } from '../../components/loading-circle/loading-circle';
+import { environment } from '../../../environments/environment';
+import type { DemoAccount } from '../../../environments/environment.model';
+import { LoginDemo } from './login-demo';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, LoadingCircleComponent, ToastComponent],
+  imports: [ReactiveFormsModule, RouterLink, LoadingCircleComponent, ToastComponent, LoginDemo],
   templateUrl: './login.html',
-  styleUrl: './login.css',
+  styleUrls: ['./login.css', './login-layout.css'],
 })
 export class Login {
   private readonly authService = inject(AuthService);
   private readonly _router = inject(Router);
   private readonly _fb = inject(NonNullableFormBuilder);
+  private readonly injector = inject(Injector);
+  readonly demoAccounts = environment.demoAccounts;
   readonly error = signal<string | null>(null);
   readonly accountUpdateMessage = signal<string | null>(
     this._router.currentNavigation()?.extras.state?.['accountUpdateMessage'] ?? null,
@@ -27,6 +32,12 @@ export class Login {
     identifier: ['', [Validators.required]],
     password: ['', [Validators.required]],
   });
+
+  useDemoAccount({ identifier, password }: DemoAccount, submitButton: HTMLButtonElement) {
+    this.loginForm.reset({ identifier, password });
+    this.error.set(null);
+    afterNextRender(() => submitButton.focus(), { injector: this.injector });
+  }
 
   login() {
     if (this.loginForm.invalid || this.isLoading()) {

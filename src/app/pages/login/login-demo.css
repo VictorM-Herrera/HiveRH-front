@@ -1,0 +1,198 @@
+.demo-trigger,
+.demo-close,
+.demo-select {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: var(--hive-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-trigger {
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--hive-honey);
+  padding: 8px 16px;
+  box-shadow: 0 4px 12px rgb(37 45 39 / 16%);
+}
+
+.demo-trigger:hover {
+  background: var(--hive-honey-hover);
+}
+
+.demo-trigger:disabled {
+  background: var(--hive-honey-disabled);
+  cursor: not-allowed;
+}
+
+.demo-trigger-icon {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.demo-dialog {
+  width: min(720px, calc(100% - 24px));
+  max-width: none;
+  max-height: min(820px, calc(100dvh - 24px));
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--hive-line);
+  border-radius: 16px;
+  background: var(--hive-canvas);
+  color: var(--hive-ink);
+  box-shadow: 0 16px 48px rgb(37 45 39 / 24%);
+}
+
+.demo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-dialog::backdrop {
+  background: rgb(39 59 48 / 58%);
+}
+
+.demo-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--hive-line);
+  background: var(--hive-surface);
+  padding: 12px clamp(12px, 3vw, 24px);
+}
+
+.demo-header h2 {
+  font-size: clamp(18px, 4vw, 24px);
+  line-height: 1.25;
+}
+
+.demo-close {
+  min-width: 44px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--hive-canvas);
+}
+
+.demo-close img {
+  width: 20px;
+  height: 20px;
+}
+
+.demo-content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(12px, 3vw, 24px);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.demo-content:focus-visible {
+  outline: 2px solid var(--hive-forest);
+  outline-offset: -2px;
+}
+
+.demo-accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.demo-account {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--hive-line);
+  border-radius: 12px;
+  background: var(--hive-surface);
+  padding: 14px;
+}
+
+.demo-account h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.demo-account h3 span {
+  border-radius: 999px;
+  background: var(--hive-sage);
+  padding: 2px 8px;
+  color: var(--hive-green);
+  font-size: 11px;
+}
+
+.demo-credentials {
+  display: grid;
+  gap: 2px;
+}
+
+.demo-credentials div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+
+.demo-credentials dt {
+  color: var(--hive-muted);
+  font-weight: 700;
+}
+
+.demo-credentials dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.demo-select {
+  align-self: flex-start;
+  margin-top: auto;
+  border-radius: 10px;
+  background: var(--hive-sage);
+  padding: 8px 12px;
+  color: var(--hive-forest);
+}
+
+.demo-select:hover,
+.demo-close:hover {
+  background: var(--hive-line);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--hive-forest);
+  outline-offset: 2px;
+}
+
+.demo-roles,
+.demo-note {
+  margin-top: 16px;
+}
+
+.demo-roles ul {
+  margin-top: 8px;
+  padding-inline-start: 20px;
+}
+
+.demo-roles li + li {
+  margin-top: 4px;
+}
+
+.demo-note {
+  border-radius: 12px;
+  background: var(--hive-sage);
+  padding: 12px;
+  color: var(--hive-forest);
+}

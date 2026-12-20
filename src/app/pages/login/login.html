@@ -1,4 +1,4 @@
-<section class="login-page-container">
+<section class="login-page-container" [class.login-page-container--demo]="demoAccounts.length">
   <div class="brand-panel">
         <a routerLink="/" class="brand">
           <span class="brand-panel-title">
@@ -9,7 +9,7 @@
 
     <div class="brand-panel-text">
       <span class="brand-panel-chip">TU EQUIPO. TU COLMENA</span>
-      <h1>Un equipo.<br />Muchas formas<br />de crecer.</h1>
+      <h1>Un equipo.<br /> Muchas formas<br /> de crecer.</h1>
       <p>Personas, tiempos y oportunidades.<br />Todo conectado en un mismo lugar.</p>
     </div>
     <div class="brand-honeycomb">
@@ -39,14 +39,14 @@
         </header>
         <div class="form-field">
             <label for="identifier">Email/ Nombre de usuario</label>
-            <input type="text" name="identifier" formControlName="identifier" placeholder="ej: Victor">
+            <input type="text" id="identifier" name="identifier" formControlName="identifier" placeholder="ej: Victor">
         </div>
         <div class="form-field">
             <label for="password">password</label>
-            <input type="password" name="password" formControlName="password" placeholder="ej: Tu contraseña">
+            <input type="password" id="password" name="password" formControlName="password" placeholder="ej: Tu contraseña">
         </div>
          <p class="form-help">¿Necesitás ayuda? Contactá a tu administrador.</p>
-         <button [disabled]="loginForm.invalid || isLoading()" type="submit" class="form-submit">
+         <button #loginSubmit [disabled]="loginForm.invalid || isLoading()" type="submit" class="form-submit">
             Ingresar a mi espacio <img src="icons/icon-arrow-right.svg" alt="" />
          </button>
 
@@ -74,3 +74,13 @@
     }
   </div>
 </section>
+
+@if (demoAccounts.length) {
+  <footer class="demo-footer">
+    <app-login-demo
+      [accounts]="demoAccounts"
+      [disabled]="isLoading()"
+      (accountSelected)="useDemoAccount($event, loginSubmit)"
+    />
+  </footer>
+}

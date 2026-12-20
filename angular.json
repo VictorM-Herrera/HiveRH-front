@@ -61,6 +61,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -73,6 +81,9 @@
             },
             "development": {
               "buildTarget": "sacar_de_aca:build:development"
+            },
+            "demo": {
+              "buildTarget": "sacar_de_aca:build:development,demo"
             }
           },
           "defaultConfiguration": "development"

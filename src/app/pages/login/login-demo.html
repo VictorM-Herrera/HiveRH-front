@@ -1,0 +1,77 @@
+<button
+  class="demo-trigger"
+  type="button"
+  aria-haspopup="dialog"
+  [disabled]="disabled()"
+  (click)="demoDialog.showModal()"
+>
+  <span class="demo-trigger-icon" aria-hidden="true">?</span> Probar la demo
+</button>
+
+<dialog #demoDialog class="demo-dialog" aria-labelledby="demo-title">
+  <header class="demo-header">
+    <h2 id="demo-title">Elegí cómo probar HiveRH</h2>
+    <button
+      class="demo-close"
+      type="button"
+      aria-label="Cerrar la demo"
+      autofocus
+      (click)="demoDialog.close()"
+    >
+      <img src="icons/icon-close.svg" alt="" />
+    </button>
+  </header>
+
+  <div class="demo-content" role="region" aria-label="Cuentas y roles de la demo" tabindex="0">
+    <ul class="demo-accounts">
+      @for (account of accounts(); track account.identifier) {
+        <li class="demo-account">
+          <h3>
+            {{ account.name }} <span>{{ account.role }}</span>
+          </h3>
+          <dl class="demo-credentials">
+            <div>
+              <dt>Usuario</dt>
+              <dd>{{ account.identifier }}</dd>
+            </div>
+            <div>
+              <dt>Contraseña</dt>
+              <dd>{{ account.password }}</dd>
+            </div>
+          </dl>
+          <p>{{ account.instruction }}</p>
+          <button
+            class="demo-select"
+            type="button"
+            [attr.aria-label]="'Usar esta cuenta de ' + account.name"
+            (click)="selectAccount(account, demoDialog)"
+          >
+            Usar esta cuenta
+          </button>
+        </li>
+      }
+    </ul>
+
+    <section class="demo-roles" aria-labelledby="demo-roles-title">
+      <h3 id="demo-roles-title">¿Qué puede hacer cada rol?</h3>
+      <ul>
+        <li>
+          <strong>Admin</strong> administra la estructura de la empresa y los roles de las cuentas.
+        </li>
+        <li>
+          <strong>Staff · RR. HH.</strong> gestiona empleados y revisa solicitudes de vacaciones y
+          licencias del equipo.
+        </li>
+        <li>
+          <strong>Employee · Empleado</strong> consulta sus propios datos y crea o sigue sus
+          solicitudes.
+        </li>
+      </ul>
+    </section>
+
+    <p class="demo-note">
+      Esta demo usa datos ficticios. Los cambios se reinician todos los días a las 04:00 de
+      Argentina.
+    </p>
+  </div>
+</dialog>

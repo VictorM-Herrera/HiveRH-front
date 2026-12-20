@@ -12,6 +12,15 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Demo
+
+Ejecutá `npm start -- --configuration demo` para probar la ayuda de ingreso o
+`npm run build -- --configuration production,demo` para generar una compilación de demo.
+La configuración de [demo](src/environments/environment.demo.ts) apunta a
+`http://localhost:8080`. Para desplegarla, configurá ahí la URL del backend con
+los datos ficticios y el reinicio diario. Las compilaciones habituales de
+desarrollo y producción no incluyen las credenciales de demo.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
