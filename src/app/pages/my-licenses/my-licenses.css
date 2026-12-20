@@ -44,6 +44,10 @@
   font-weight: 600;
 }
 
+.certificate-notice {
+  margin-bottom: 9px;
+}
+
 .attach-button {
   display: flex;
   width: 100%;
