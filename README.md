@@ -12,6 +12,15 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Demo
+
+Ejecutá `npm start -- --configuration demo` para probar la ayuda de ingreso con
+el backend local en `http://localhost:8080`. En Vercel, [la configuración del despliegue](vercel.json)
+activa la demo en el entorno `production` con
+`npm run build -- --configuration production,demo-production`. Esa compilación usa el
+backend de HiveRH con datos ficticios y reinicio diario. Las vistas previas de
+Vercel y las compilaciones habituales con `npm run build` excluyen las credenciales.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
