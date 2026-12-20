@@ -37,9 +37,19 @@
             <h2 id="login-title">Tu colmena te espera.</h2>
             <p>Ingresa con tu cuenta para continuar.</p>
         </header>
+        @if (demoAccounts.length) {
+            <app-demo-privacy-notice id="login-demo-privacy" />
+        }
         <div class="form-field">
             <label for="identifier">Email/ Nombre de usuario</label>
-            <input type="text" id="identifier" name="identifier" formControlName="identifier" placeholder="ej: Victor">
+            <input
+                type="text"
+                id="identifier"
+                name="identifier"
+                formControlName="identifier"
+                placeholder="ej: Victor"
+                [attr.aria-describedby]="demoAccounts.length ? 'login-demo-privacy' : null"
+            >
         </div>
         <div class="form-field">
             <label for="password">password</label>
@@ -50,10 +60,12 @@
             Ingresar a mi espacio <img src="icons/icon-arrow-right.svg" alt="" />
          </button>
 
-         <aside class="security-note">
-            <img src="icons/icon-shield.svg" alt="icono escudo">
-            <p>Un espacio seguro para vos <br>y las personas de tu equipo.</p>
-         </aside>
+         @if (!demoAccounts.length) {
+            <aside class="security-note">
+                <img src="icons/icon-shield.svg" alt="icono escudo">
+                <p>Un espacio seguro para vos <br>y las personas de tu equipo.</p>
+            </aside>
+         }
     </form>
     @if(isLoading()){
         <app-loading-circle />

@@ -49,6 +49,7 @@
           rows="3"
           maxlength="100"
           placeholder="Escribí el motivo de la licencia"
+          [attr.aria-describedby]="demoEnabled ? 'certificate-demo-privacy' : null"
         ></textarea>
         <small>{{ form.controls.motive.value.length }} / 100</small>
       </div>
@@ -58,6 +59,9 @@
           <h3>Certificados</h3>
           <span>{{ certificateCount() }} / {{ maxCertificates }}</span>
         </div>
+        @if (demoEnabled) {
+          <app-demo-privacy-notice id="certificate-demo-privacy" class="certificate-notice" />
+        }
         <input
           #certificateInput
           type="file"
@@ -69,6 +73,7 @@
         <button
           type="button"
           class="attach-button"
+          [attr.aria-describedby]="demoEnabled ? 'certificate-demo-privacy' : null"
           [disabled]="isSubmitting() || certificateCount() >= maxCertificates"
           (click)="certificateInput.click()"
         >
