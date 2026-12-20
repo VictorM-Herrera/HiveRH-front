@@ -37,9 +37,6 @@
             <h2 id="login-title">Tu colmena te espera.</h2>
             <p>Ingresa con tu cuenta para continuar.</p>
         </header>
-        @if (demoAccounts.length) {
-            <app-demo-privacy-notice id="login-demo-privacy" />
-        }
         <div class="form-field">
             <label for="identifier">Email/ Nombre de usuario</label>
             <input
@@ -56,9 +53,14 @@
             <input type="password" id="password" name="password" formControlName="password" placeholder="ej: Tu contraseña">
         </div>
          <p class="form-help">¿Necesitás ayuda? Contactá a tu administrador.</p>
-         <button #loginSubmit [disabled]="loginForm.invalid || isLoading()" type="submit" class="form-submit">
-            Ingresar a mi espacio <img src="icons/icon-arrow-right.svg" alt="" />
-         </button>
+         <div class="login-form-actions">
+            <button #loginSubmit [disabled]="loginForm.invalid || isLoading()" type="submit" class="form-submit">
+                Ingresar a mi espacio <img src="icons/icon-arrow-right.svg" alt="" />
+            </button>
+            @if (demoAccounts.length) {
+                <app-demo-privacy-notice id="login-demo-privacy" class="compact" />
+            }
+         </div>
 
          @if (!demoAccounts.length) {
             <aside class="security-note">
