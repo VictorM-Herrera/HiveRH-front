@@ -196,6 +196,11 @@
   line-height: 18px;
 }
 
+.login-form-actions {
+  display: grid;
+  gap: 8px;
+}
+
 .form-submit {
   display: inline-flex;
   width: 100%;

@@ -22,6 +22,14 @@ import { Component } from '@angular/core';
       font-size: 14px;
       line-height: 1.5;
     }
+
+    :host(.compact) p {
+      border-inline-start-width: 2px;
+      border-radius: 0;
+      padding: 0;
+      padding-inline-start: 8px;
+      font-size: 12px;
+    }
   `,
 })
 export class DemoPrivacyNotice {}
